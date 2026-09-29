@@ -18,11 +18,11 @@
 		<key>name</key>
 		<string>codex</string>
 		<key>checksum</key>
-		<string>629d8aa7da941d1f9123a3d05fad7ec39fac2de1b5ac6620bc411f2eac56ae5b9bd2a34126008c787a96da0cead56d312e604b48ae89e01ab838f32618ee4349</string>
+		<string>e86a8bc3f9f37a20c78062c4ccc8b9815354e728551da14a483cbf5981f029d842549c78a929704926c7f32aa038df25a0cd61f1578d494d0d1b83e8c94e1bb0</string>
 		<key>url</key>
-		<string>https://github.com/openai/codex/releases/download/rust-v0.145.0/codex-aarch64-apple-darwin.tar.gz</string>
+		<string>https://github.com/openai/codex/releases/download/rust-v0.153.1/codex-package-aarch64-apple-darwin.tar.gz</string>
 		<key>version</key>
-		<string>0.145.0</string>
+		<string>0.153.1</string>
 	</dict>
 </dict>
 </plist>
