@@ -1,6 +1,6 @@
 # Xcode 27 System Prompts & Documentation
 
-This repository contains system prompts and documentation from Xcode 27 beta 6, providing insights into Apple's approach to AI-assisted coding and comprehensive guides for iOS 26/27 features and frameworks. You can also find them at `Xcode.app/Contents/PlugIns/IDEIntelligenceChat.framework/Versions/A/Resources`.
+This repository contains system prompts and documentation from Xcode, providing insights into Apple's approach to AI-assisted coding and comprehensive guides for iOS 26/27 features and frameworks. You can also find them at `Xcode.app/Contents/PlugIns/IDEIntelligenceChat.framework/Versions/A/Resources`.
 
 ## Repository Structure
 
@@ -35,7 +35,7 @@ Core prompts that power Xcode's AI coding assistant in different modes and conte
 #### **Agent Prompts**
 - [`AgentSystemPromptAddition.idechatprompttemplate`](./AgentSystemPromptAddition.idechatprompttemplate) - Xcode agent system prompt with MCP tools, documentation search, and code style guidelines
 - [`AgentAdditionalContext.idechatprompttemplate`](./AgentAdditionalContext.idechatprompttemplate) - Project structure and file context for agent mode
-- [`AgentVersions.plist`](./AgentVersions.plist) - Agent version configuration (Claude Code 2.1.220, Codex 0.145.0 as of beta 5)
+- [`AgentVersions.plist`](./AgentVersions.plist) - Agent version configuration (Claude Code 2.1.284, Codex 0.145.0 as of 27.2 beta 3)
 
 #### **Coding Tool Templates**
 - [`CodingToolTemplateDocument.idechatprompttemplate`](./CodingToolTemplateDocument.idechatprompttemplate) - Documentation generation via XcodeUpdate tool
@@ -66,6 +66,7 @@ On-demand skills that pair a system prompt with bundled `*-ref-*.md.packaged` re
 - [`swiftui-specialist.idechatprompttemplate`](./swiftui-specialist.idechatprompttemplate) - SwiftUI best practices and idiomatic patterns: view structure, data flow, environment, modifiers, localization, animations, `ForEach` identity, soft-deprecated APIs. Beta 5 rewrote the trigger description, added guidance on preferring `AnyShapeStyle` over an `if`/`else` `@ViewBuilder` branch when ternary styles don't unify (and on not assuming a style ternary fails to compile), warned against subscript-based argument-less `@Observable` projections, and folded the visionOS `statusBarHidden` deprecation note into the soft-deprecated list
 - [`swiftui-whats-new-27.idechatprompttemplate`](./swiftui-whats-new-27.idechatprompttemplate) - New SwiftUI APIs/behaviors for the 2027 OS releases: `@State` macro migration, `reorderable()`, `AsyncImage` caching, toolbar overflow, item-binding alerts/dialogs, swipe actions, `@ContentBuilder`. In beta 5 the description was condensed and the `document-based-apps` and `deprecations` references were dropped from the skill (documents moved to their own skill, deprecations to `swiftui-specialist`)
 - [`uikit-app-modernization.idechatprompttemplate`](./uikit-app-modernization.idechatprompttemplate) - Modernizes UIKit apps for multi-window environments by replacing legacy shared-state APIs (`UIScreen.main`, `interfaceOrientation`, asymmetric safe areas) with scene-aware alternatives
+- [`xctrace.idechatprompttemplate`](./xctrace.idechatprompttemplate) - **New in 27.2 beta 3.** Guide to `xctrace`, the Instruments CLI, for profiling and performance work: capturing traces, reading `.trace`/`.atrc` files, the `toc` → `list tracks` → `show` exploration flow, call trees, symbolication, and hang triage via `xctrace triage --style hangs` (busy vs. blocked hangs, severity tiers). Ships with [`xctrace-overview`](./xctrace-ref-xctrace-overview.md.packaged) and [`xctrace-hangs-triage`](./xctrace-ref-xctrace-hangs-triage.md.packaged) references
 
 ### Additional Documentation
 Comprehensive guides for iOS 26 features and framework updates:
@@ -102,6 +103,7 @@ Comprehensive guides for iOS 26 features and framework updates:
 
 ### Supporting Files
 - [`IDEIntelligenceChat.xcplugindata`](./IDEIntelligenceChat.xcplugindata) - Plugin data for Xcode's AI chat feature
+- [`ChatPromptInput.xclangspec`](./ChatPromptInput.xclangspec) / [`Xcode.SourceCodeLanguage.ChatPromptInput.plist`](./Xcode.SourceCodeLanguage.ChatPromptInput.plist) - **New in 27.2 beta 3.** Grammar and language metadata for the chat prompt field: `@` context references, partial mentions, and `/` slash commands
 - [`bert-estimate.vocab`](./bert-estimate.vocab) - BERT model vocabulary for embeddings
 - Various embedding and search configuration templates
 

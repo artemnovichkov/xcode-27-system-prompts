@@ -1,0 +1,94 @@
+/****************************************************************************/
+// MARK: Chat Prompt Input
+//
+// The complete grammar of the Xcode Intelligence chat prompt field. Everything the editor needs
+// to know about how to read a prompt lives here, not in hand-written scanners on top.
+//
+// Four rules, in priority order:
+//
+//   1. mention.reference  A completed context reference, `@``…``` — a *scope*. Its content runs
+//                         from the opening delimiter to the closing one, so a reference whose
+//                         content contains spaces (`@``file:My File.swift```) is one token. A
+//                         character-run rule cannot express that; `Start`/`End` can.
+//   2. mention.partial    An in-progress mention (`@fo`), which is what drives the completion
+//                         popup before the delimiters exist.
+//   3. slashCommand       `/command`.
+//   4. word               Any run of non-whitespace that isn't a mention or a command. This is
+//                         what makes rule 3 correct: `/` is part of a `word`, so a `/` in the
+//                         middle of `src/main.swift` or `https://example.com/a` is consumed as
+//                         prose and never reaches the slashCommand rule. Without this rule the
+//                         scanner's fall-through skip (`-[SourceScanner parseOneIncludedRule:]`)
+//                         steps over the word and lands the cursor directly on the `/`.
+//
+/****************************************************************************/
+
+(
+    {
+        Identifier = "com.apple.dt.Xcode.IDEIntelligenceChat.ChatPromptInputLanguage";
+        Description = "Xcode Intelligence Chat Prompt Input";
+        Name = "Chat Prompt Input";
+        IncludeInMenu = NO;
+        BasedOn = "xcode.lang.simpleColoring";
+        Syntax = {
+            // Deliberately *not* inheriting simpleColoring's string / number / comment / block
+            // rules: supplying our own `Syntax` dictionary replaces the inherited one wholesale.
+            IncludeRules = (
+                "com.apple.dt.Xcode.IDEIntelligenceChat.ChatPromptInputLanguage.mention.reference",
+                "com.apple.dt.Xcode.IDEIntelligenceChat.ChatPromptInputLanguage.mention.partial",
+                "com.apple.dt.Xcode.IDEIntelligenceChat.ChatPromptInputLanguage.slashCommand",
+                "com.apple.dt.Xcode.IDEIntelligenceChat.ChatPromptInputLanguage.word",
+            );
+            Type = "xcode.syntax.plain";
+        };
+    },
+
+    // A completed reference: `@``content``. `Until` bounds an unterminated one to its line, so
+    // typing the opening delimiter doesn't swallow the rest of the prompt.
+    {
+        Identifier = "com.apple.dt.Xcode.IDEIntelligenceChat.ChatPromptInputLanguage.mention.reference";
+        Syntax = {
+            Start = "@``";
+            End = "``";
+            Until = "\n";
+            Type = "xcode.syntax.identifier";
+        };
+    },
+
+    // An in-progress mention. Reached only when the reference rule's `Start` does not fully
+    // match, which restores the scan position.
+    {
+        Identifier = "com.apple.dt.Xcode.IDEIntelligenceChat.ChatPromptInputLanguage.mention.partial";
+        Syntax = {
+            StartChars = "@";
+            Match = "^@(?:[^\\s\\v\\p{P}]|[`.@:/-])*";
+            Type = "xcode.syntax.identifier";
+        };
+    },
+
+    {
+        Identifier = "com.apple.dt.Xcode.IDEIntelligenceChat.ChatPromptInputLanguage.slashCommand";
+        Syntax = {
+            StartChars = "/";
+            Match = "^/(?:[^\\s\\v\\p{P}]|[`.@:/-])*";
+            Type = "xcode.syntax.identifier";
+        };
+    },
+
+    // Prose. Consumes as much text as possible in one item, stopping only where a real token can
+    // begin: before an `@`, or before a `/` that starts a whitespace-delimited run. Swallowing the
+    // `/` inside a run is what makes the slashCommand rule correct, and swallowing the runs in
+    // between is what keeps the item count proportional to the number of sigils in the prompt
+    // rather than the number of words.
+    //
+    //   ^[^\s@]+              this run, which may contain `/`
+    //   (?:[ \t]+[^\s@/][^\s@]*)*   then further runs that don't begin a command
+    //
+    // Spaces and tabs only, never `\s`: syntax tokens may not span lines.
+    {
+        Identifier = "com.apple.dt.Xcode.IDEIntelligenceChat.ChatPromptInputLanguage.word";
+        Syntax = {
+            Match = "^[^\\s@]+(?:[ \\t]+[^\\s@/][^\\s@]*)*";
+            Type = "xcode.syntax.plain";
+        };
+    },
+)

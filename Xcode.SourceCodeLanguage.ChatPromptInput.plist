@@ -1,0 +1,38 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<plist version="1.0">
+<dict>
+	<!-- Language metadata for the Xcode Intelligence chat prompt field. Registered
+	     at runtime by ChatPromptInputLanguage; see ChatPromptInput.xclangspec for
+	     the grammar itself.
+
+	     Deliberately omitted:
+	       autoCloseDelimiters  - the chat field disables auto-closing entirely,
+	                              which needs [] rather than a missing value, so
+	                              ChatPromptInputLanguageService supplies it.
+	       commentSyntaxes      - prose is not code; nothing is a comment.
+	       indentationTriggers  - the field does not indent.
+	       standardSymbols      - keeps StandardIdentifierNodeTypeAdjuster from
+	                              being created at all, so no per-identifier
+	                              adjustment work runs. -->
+	<key>identifier</key>
+	<string>Xcode.SourceCodeLanguage.ChatPromptInput</string>
+	<key>languageName</key>
+	<string>Chat Prompt Input</string>
+	<key>languageSpecification</key>
+	<string>com.apple.dt.Xcode.IDEIntelligenceChat.ChatPromptInputLanguage</string>
+	<key>conformsToLanguageIdentifiers</key>
+	<array>
+		<string>Xcode.SourceCodeLanguage.Generic</string>
+	</array>
+	<!-- Never offered in the editor's language pop-up. -->
+	<key>isHidden</key>
+	<true/>
+	<key>supportsIndentation</key>
+	<false/>
+	<key>allowWhitespaceTrimming</key>
+	<false/>
+	<key>requiresHardTabs</key>
+	<false/>
+</dict>
+</plist>
