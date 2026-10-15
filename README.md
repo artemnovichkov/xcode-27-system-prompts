@@ -139,3 +139,7 @@ Based on analysis of the system prompts, Apple follows these key principles for 
 - Distinguish between explanation vs. code modification requests
 - Provide concrete examples with code snippets
 - Break complex tasks into sequential steps
+
+---
+
+📬 One essential iOS article a day: [iOS Daily on Telegram](https://t.me/+EYFlHitAiyFlMDAy)
