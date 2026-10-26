@@ -7,11 +7,11 @@
 		<key>name</key>
 		<string>claude</string>
 		<key>checksum</key>
-		<string>a8b451faa74f33700e0c5c961a57a06da3c675ecd3556da85f178b57c193ca0120cad89de89fa2c0b03117d3c101a4e452db04548c7c51d4b2f80f351293b590</string>
+		<string>fcb58cb826208be70061a847db0378ff5fc296bf405ae253ab02a00174ce0c7612e057a152a4990334be8e19c85005cd785254b847b5ad609db36dac958b0a37</string>
 		<key>url</key>
-		<string>https://storage.googleapis.com/claude-code-dist-86c565f3-f756-42ad-8dfa-d59b1c096819/claude-code-releases/2.1.284/darwin-arm64/claude</string>
+		<string>https://storage.googleapis.com/claude-code-dist-86c565f3-f756-42ad-8dfa-d59b1c096819/claude-code-releases/2.1.294/darwin-arm64/claude</string>
 		<key>version</key>
-		<string>2.1.284</string>
+		<string>2.1.294</string>
 	</dict>
 	<key>codex</key>
 	<dict>
