@@ -7,22 +7,22 @@
 		<key>name</key>
 		<string>claude</string>
 		<key>checksum</key>
-		<string>fcb58cb826208be70061a847db0378ff5fc296bf405ae253ab02a00174ce0c7612e057a152a4990334be8e19c85005cd785254b847b5ad609db36dac958b0a37</string>
+		<string>15f890367c9c9621864f1f424729758ce8fb8be08c011a14120f19a167473b4b40d76d5fc1dbd6ef4aa9a4ce0c5fe1cb4989fae127a2f392b5f1f9e7565ec973</string>
 		<key>url</key>
-		<string>https://storage.googleapis.com/claude-code-dist-86c565f3-f756-42ad-8dfa-d59b1c096819/claude-code-releases/2.1.294/darwin-arm64/claude</string>
+		<string>https://storage.googleapis.com/claude-code-dist-86c565f3-f756-42ad-8dfa-d59b1c096819/claude-code-releases/2.1.308/darwin-arm64/claude</string>
 		<key>version</key>
-		<string>2.1.294</string>
+		<string>2.1.308</string>
 	</dict>
 	<key>codex</key>
 	<dict>
 		<key>name</key>
 		<string>codex</string>
 		<key>checksum</key>
-		<string>e86a8bc3f9f37a20c78062c4ccc8b9815354e728551da14a483cbf5981f029d842549c78a929704926c7f32aa038df25a0cd61f1578d494d0d1b83e8c94e1bb0</string>
+		<string>191a8b1723ca412e537f4d9eb3ec8e0e1ac6a4a4c80180215655089a3768de1675d8e7cbc01336836f008e465c4d1e80b42e74709099babfacde5992e7cdfce1</string>
 		<key>url</key>
-		<string>https://github.com/openai/codex/releases/download/rust-v0.153.1/codex-package-aarch64-apple-darwin.tar.gz</string>
+		<string>https://github.com/openai/codex/releases/download/rust-v0.163.0/codex-package-aarch64-apple-darwin.tar.gz</string>
 		<key>version</key>
-		<string>0.153.1</string>
+		<string>0.163.0</string>
 	</dict>
 </dict>
 </plist>

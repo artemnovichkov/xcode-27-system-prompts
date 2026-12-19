@@ -1,14 +1,6 @@
 ---
 name: audit-xcode-security-settings
-description: >
-  Audit and enable security-oriented Xcode build settings. Progressively
-  enables compiler warnings, static analyzer checkers, and Enhanced Security
-  features. Use when: user wants to secure their Xcode project, audit
-  security settings, enable hardening, review security posture of build
-  configuration, set up security-focused static analysis, enable static
-  analysis, improve warning coverage, harden diagnostics, or catch more bugs
-  at compile time in C/C++/Objective-C/Swift.
-  SKIP: network security (TLS/ATS), code signing, privacy APIs.
+description: "Audit and enable security-related Xcode build settings: compiler warnings, static analyzer checkers, Enhanced Security hardening for C, C++, Objective-C and Swift."
 ---
 
 # Audit Xcode Security Settings
